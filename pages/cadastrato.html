@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Casa Eletro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #064e3b, #0f766e);
+            color: #172033;
+        }
+
+        .cartao {
+            width: 100%;
+            max-width: 410px;
+            padding: 32px 30px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .subtitulo {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .grupo-input {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: 0;
+            border-radius: 10px;
+            background: #0d9488;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #mensagem {
+            min-height: 20px;
+            color: #dc2626;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        a {
+            color: #0d9488;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="cartao">
+        <h1>Criar cadastro</h1>
+        <p class="subtitulo">Cadastre-se e publique seu primeiro eletrodoméstico</p>
+        <form id="form-cadastro">
+            <div class="grupo-input">
+                <label for="input-nome">Nome completo</label>
+                <input id="input-nome" required placeholder="Ex.: Mariana Souza">
+            </div>
+
+            <div class="grupo-input">
+                <label for="input-celular">WhatsApp / Celular</label>
+                <input id="input-celular" type="tel" placeholder="(14) 99999-9999">
+            </div>
+
+            <div class="grupo-input">
+                <label for="input-email">E-mail</label>
+                <input id="input-email" type="email" placeholder="voce@email.com" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="input-senha">Senha</label>
+                <input id="input-senha" type="password" minlength="6" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="input-confirmacao">Confirmar senha</label>
+                <input id="input-confirmacao" type="password" minlength="6" required>
+            </div>
+
+            <h2>Primeiro Eletrodoméstico</h2>
+
+            <div class="grupo-input">
+                <label for="input-aparelho">Aparelho e Marca</label>
+                <input id="input-aparelho" placeholder="Ex.: Geladeira Brastemp Frost Free 375L" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="input-voltagem">Voltagem</label>
+                <select id="input-voltagem" required>
+                    <option value="110V">110V / 127V</option>
+                    <option value="220V">220V</option>
+                    <option value="Bivolt">Bivolt</option>
+                </select>
+            </div>
+
+            <div class="grupo-input">
+                <label for="input-preco">Preço (R$)</label>
+                <input id="input-preco" type="number" min="0" step="0.01" placeholder="Ex.: 1850.00" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="input-foto">Link da foto (opcional)</label>
+                <input id="input-foto" type="url" placeholder="https://images.unsplash.com/...">
+            </div>
+
+            <!-- [DESAFIO HTML 3] Descomente APENAS o botão que dispara o evento "submit" do formulário -->
+            <!-- <button type="submit">Cadastrar e Publicar</button> -->
+            <!-- <button type="enviar">Cadastrar e Publicar</button> -->
+            <!-- <button action="submit">Cadastrar e Publicar</button> -->
+
+            <p id="mensagem" role="alert"></p>
+        </form>
+        <p style="text-align:center">Já tenho cadastro. <a href="login.html">Voltar para o login</a></p>
+    </main>
+    <script type="module" src="../assets/js/app.js"></script>
+</body>
+
+</html>

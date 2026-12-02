@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <title>Anunciar Aparelho | Casa Eletro</title>
+    <style>
+        .pagina-aparelho {
+            width: min(100% - 32px, 560px);
+            margin: 30px auto;
+        }
+
+        .cartao-formulario {
+            padding: 28px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+        }
+
+        .cartao-formulario h2 {
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitulo-formulario {
+            margin-bottom: 24px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .grupo-input {
+            margin-bottom: 18px;
+        }
+
+        .grupo-input label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .grupo-input input,
+        .grupo-input select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #fff;
+        }
+
+        .acoes-formulario {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .botao-acao {
+            flex: 1;
+            padding: 12px;
+            border: 0;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .botao-salvar {
+            background: #0d9488;
+            cursor: pointer;
+        }
+
+        .botao-cancelar {
+            background: #64748b;
+        }
+
+        .aviso-tela {
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .aviso-tela.erro {
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <button id="btn-abrir-menu" class="btn-menu" aria-label="Abrir menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <h1>Casa Eletro - Novo Anúncio</h1>
+        <p>Publique mais um eletrodoméstico no catálogo</p>
+    </header>
+
+    <div id="overlay-gaveta" class="overlay"></div>
+    <aside id="gaveta-menu" class="gaveta">
+        <div class="cabecalho-gaveta">
+            <div class="logo-gaveta">
+                <i class="fas fa-plug" aria-hidden="true"></i>
+            </div>
+            <h3>Casa Eletro</h3>
+            <button id="btn-fechar-menu" class="btn-fechar" aria-label="Fechar menu">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="links-gaveta">
+            <button id="menu-vitrine" class="item-menu">
+                <i class="fas fa-store" aria-hidden="true"></i>
+                Vitrine de Ofertas
+            </button>
+            <button id="menu-painel-aparelho" class="item-menu active">
+                <i class="fas fa-blender" aria-hidden="true"></i>
+                Meus Anúncios
+            </button>
+            <button id="menu-editar-usuario" class="item-menu">
+                <i class="fas fa-user" aria-hidden="true"></i>
+                Editar Perfil
+            </button>
+            <button id="menu-sair-usuario" class="item-menu">
+                <i class="fas fa-right-from-bracket" aria-hidden="true"></i>
+                Sair
+            </button>
+        </nav>
+    </aside>
+
+    <main class="pagina-aparelho">
+        <section class="cartao-formulario">
+            <h2>Dados do Eletrodoméstico</h2>
+            <p class="subtitulo-formulario">Preencha as informações para exibir na vitrine</p>
+
+            <form id="form-aparelho">
+                <div class="grupo-input">
+                    <label for="input-nome-aparelho">Aparelho e Marca</label>
+                    <input id="input-nome-aparelho" type="text" placeholder="Ex.: Airfryer Mondial 5L" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="input-voltagem-aparelho">Voltagem</label>
+                    <select id="input-voltagem-aparelho" required>
+                        <option value="110V">110V / 127V</option>
+                        <option value="220V">220V</option>
+                        <option value="Bivolt">Bivolt</option>
+                    </select>
+                </div>
+                <div class="grupo-input">
+                    <label for="input-preco-aparelho">Preço (R$)</label>
+                    <input id="input-preco-aparelho" type="number" min="0" step="0.01" placeholder="Ex.: 320.00" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="input-foto-aparelho">Link da foto (opcional)</label>
+                    <input id="input-foto-aparelho" type="url" placeholder="https://images.unsplash.com/...">
+                </div>
+
+                <div class="acoes-formulario">
+                    <!-- [DESAFIO HTML 5] Descomente APENAS a âncora correta para cancelar e voltar à listagem -->
+                    <!-- <a class="botao-acao botao-cancelar" href="menu-aparelho.html">Cancelar</a> -->
+                    <!-- <a class="botao-acao botao-cancelar" src="menu-aparelho.html">Cancelar</a> -->
+                    <!-- <a class="botao-acao botao-cancelar" url="menu-aparelho.html">Cancelar</a> -->
+                    <button id="btn-salvar-aparelho" class="botao-acao botao-salvar" type="submit">Publicar aparelho</button>
+                </div>
+                <p id="mensagem-aparelho" class="aviso-tela" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="../assets/js/gestao.js"></script>
+    <script type="module" src="../assets/js/dadosaparelho.js"></script>
+</body>
+
+</html>
